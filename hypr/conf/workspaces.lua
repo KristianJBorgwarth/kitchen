@@ -7,7 +7,7 @@ local setups = {
   { monitors.officeLeft, monitors.officeRight },
 }
 local groups = {
-  { "1", "2", "3", "4", "5", "name:m" },
+  { "1", "2", "3", "4", "5", "name:m", "name:0" },
   { "6", "7", "8", "9", "name:d" },
 }
 

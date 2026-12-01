@@ -50,7 +50,7 @@ for i = 1, 9 do
   bind(mod .. " + " .. i, hl.dsp.focus({ workspace = i }), "Workspace " .. i)
   bind(mod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }), "Move window to workspace " .. i)
 end
-for _, name in ipairs({ "m", "d" }) do
+for _, name in ipairs({ "m", "d", 0 }) do
   bind(mod .. " + " .. name, hl.dsp.focus({ workspace = "name:" .. name }), "Workspace " .. name)
   bind(mod .. " + SHIFT + " .. name, hl.dsp.window.move({ workspace = "name:" .. name }),
     "Move window to workspace " .. name)
