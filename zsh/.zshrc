@@ -6,3 +6,7 @@ for file in "$zsh_config_dir"/*.zsh; do
 done
 unset zsh_config_dir file
 
+
+# Commands starting with a space are not saved to history (for typed secrets).
+setopt HIST_IGNORE_SPACE
+

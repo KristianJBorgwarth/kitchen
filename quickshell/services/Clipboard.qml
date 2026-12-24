@@ -61,4 +61,10 @@ Singleton {
         actProc.running = true;
         entries = entries.filter(e => e !== entry);
     }
+
+    function wipe(): void {
+        actProc.command = ["sh", "-c", root.env + "cliphist wipe; wl-copy --clear"];
+        actProc.running = true;
+        entries = [];
+    }
 }

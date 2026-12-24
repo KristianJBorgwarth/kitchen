@@ -15,6 +15,8 @@ Scope {
 
     readonly property var results: {
         const q = query.trim().toLowerCase();
+        if (q === "!nuke")
+            return [{ nuke: true, text: `Nuke clipboard history (${Clipboard.entries.length} entries)`, image: false }];
         return q ? Clipboard.entries.filter(e => e.text.toLowerCase().includes(q)) : Clipboard.entries;
     }
 
@@ -42,7 +44,9 @@ Scope {
         if (!e)
             return;
         modal.hide();
-        if (copyOnly || !Clipboard.canPaste)
+        if (e.nuke)
+            Clipboard.wipe();
+        else if (copyOnly || !Clipboard.canPaste)
             Clipboard.copy(e);
         else
             Clipboard.paste(e, Focus.isTerminal);
@@ -61,7 +65,7 @@ Scope {
             { keys: "<Tab>", desc: "", run: () => root.move(1) },
             { keys: "<S-Tab>", desc: "", run: () => root.move(-1) },
             { keys: "<CR>", desc: "paste", run: () => root.pick(false) },
-            { keys: "<C-d>", desc: "delete entry", run: () => { const e = root.results[root.selected]; if (e) Clipboard.remove(e); } }
+            { keys: "<C-d>", desc: "delete entry", run: () => { const e = root.results[root.selected]; if (e && !e.nuke) Clipboard.remove(e); } }
         ]
 
         Item {
@@ -167,8 +171,8 @@ Scope {
                     anchors.left: parent.left
                     anchors.leftMargin: 14
                     anchors.verticalCenter: parent.verticalCenter
-                    text: row.modelData.image ? "󰋩" : "󰅍"
-                    color: row.current ? Main.theme.colBlue : Main.theme.colAccentMid
+                    text: row.modelData.nuke ? "󰩹" : row.modelData.image ? "󰋩" : "󰅍"
+                    color: row.modelData.nuke ? Main.theme.colRed : row.current ? Main.theme.colBlue : Main.theme.colAccentMid
                     font: Main.barFont
                 }
 
@@ -179,8 +183,9 @@ Scope {
                     anchors.rightMargin: 14
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData.text
-                    color: row.modelData.image ? Main.theme.colAccentLight : Main.theme.colFg
-                    font: Main.barFont
+                    color: row.modelData.nuke ? Main.theme.colRed : row.modelData.image ? Main.theme.colAccentLight : Main.theme.colFg
+                    font.family: Main.fontFamily
+                    font.pixelSize: 14
                     elide: Text.ElideRight
                     maximumLineCount: 1
                 }

@@ -18,6 +18,13 @@ Scope {
     // focused when locking. The lock has to cover every monitor, so the rest show the wallpaper
     property string preferredScreen: ""
     property string mainScreen: ""
+    // mainScreen may be gone (locked while a KVM had the monitors, Hyprland's FALLBACK output)
+    readonly property string shownScreen: {
+        const names = Quickshell.screens.map(s => s.name);
+        if (names.includes(mainScreen))
+            return mainScreen;
+        return names.includes(Compositor.focusedMonitor) ? Compositor.focusedMonitor : (names[0] ?? "");
+    }
     property string password: ""
     property bool failed: false
     readonly property bool busy: pam.active
@@ -89,7 +96,7 @@ Scope {
             LockContent {
                 anchors.fill: parent
                 lock: root
-                main: !root.mainScreen || surface.screen?.name === root.mainScreen
+                main: !root.shownScreen || surface.screen?.name === root.shownScreen
             }
         }
     }
