@@ -27,6 +27,9 @@ sudo pacman -S --needed --noconfirm qt6-shadertools
 # hyprland (ubuntu gets it from a PPA, see hyprland-debs.sh); a system update keeps it current
 sudo pacman -S --needed --noconfirm hyprland xdg-desktop-portal-hyprland
 
+# infra tools (not in packages.txt: no ubuntu package under this name)
+sudo pacman -S --needed --noconfirm hcloud libfido2 sops opentofu fluxcd
+
 # media tools
 sudo pacman -S --needed --noconfirm picard
 sudo pacman -S --needed --noconfirm feishin

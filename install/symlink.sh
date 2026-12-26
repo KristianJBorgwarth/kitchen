@@ -15,7 +15,7 @@ link() {
     echo "linked $dest -> $src"
 }
 
-for app in environment.d fastfetch ghostty git gtk-3.0 gtk-4.0 hypr k9s kanshi lazygit newsboat quickshell; do
+for app in environment.d fastfetch ghostty git gtk-3.0 gtk-4.0 hypr k9s kanshi lazygit newsboat quickshell tmux; do
     link "$REPO_DIR/$app" "$CONFIG_DIR/$app"
 done
 

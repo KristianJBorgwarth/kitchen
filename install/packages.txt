@@ -26,6 +26,13 @@ tree-sitter-cli
 git
 docker
 
+#infra and secrets
+age
+ansible-core
+keepassxc
+yubikey-manager
+tmux
+
 #general tools
 ghostty
 thunar
